@@ -1,0 +1,11 @@
+name = "tutor-booking"
+pages_build_output_dir = "public"
+compatibility_date = "2025-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tutor-booking"
+# Replace with the id from "npx wrangler d1 create tutor-booking" before deploying.
+# Local dev works with this placeholder.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
