@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local dev, or let "npm run dev" create one for you.
+# The admin page refuses to load unless ADMIN_PASSWORD is at least 12 characters.
+ADMIN_PASSWORD=
+# Mixed into the hash of each IP for rate limiting. Any long random string.
+IP_HASH_SALT=
