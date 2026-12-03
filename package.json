@@ -1,0 +1,16 @@
+{
+  "name": "tutor-booking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/local-setup.js && npm run db:local && wrangler pages dev",
+    "db:local": "wrangler d1 migrations apply tutor-booking --local && wrangler d1 execute tutor-booking --local --file=seed.sql",
+    "db:remote": "wrangler d1 migrations apply tutor-booking --remote",
+    "deploy": "wrangler pages deploy",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

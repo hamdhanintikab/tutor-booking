@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dilani Wickramasinghe - maths and science tuition</title>
+<meta name="description" content="O/L and A/L maths and science classes in Nugegoda and online. One-to-one or small groups.">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/book.js"></script>
+</head>
+<body>
+<a class="skip" href="#book">Skip to the booking form</a>
+
+<header class="site-header">
+  <p class="site-name">Dilani Wickramasinghe</p>
+  <p class="site-line">Maths and science tuition, Nugegoda and online</p>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Hi, I'm Dilani. I teach maths and science to O/L and A/L students.</h1>
+    <p>I studied physics at the University of Colombo and then taught at a school in Maharagama for six years. Since 2019 I've been teaching privately, mostly from home in Nugegoda, and on Zoom for students who live further away.</p>
+    <p>A lot of my students come to me a few months before an exam, when something has stopped making sense. We go back to where it went wrong and work forward from there. I give a bit of homework each week, and yes, I do check it.</p>
+    <p>Lessons are usually an hour. A/L students sometimes stay for an hour and a half before exams. You can come on your own or bring two to four friends from the same class.</p>
+  </section>
+
+  <section class="block" aria-labelledby="teach-h">
+    <h2 id="teach-h">What I teach</h2>
+    <div>
+      <h3>O/L, grade 10 and 11</h3>
+      <ul>
+        <li>Maths</li>
+        <li>Science</li>
+      </ul>
+      <h3>A/L, grade 12 and 13</h3>
+      <ul>
+        <li>Combined Maths</li>
+        <li>Physics</li>
+        <li>Chemistry</li>
+      </ul>
+      <p>English or Sinhala medium, I'm happy with either.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="fees-h">
+    <h2 id="fees-h">Fees</h2>
+    <div>
+      <table class="fees">
+        <tbody>
+          <tr><th scope="row">O/L, one-to-one</th><td>Rs. 2,500 an hour</td></tr>
+          <tr><th scope="row">A/L, one-to-one</th><td>Rs. 3,500 an hour</td></tr>
+        </tbody>
+      </table>
+      <p>Groups of three to five are Rs. 1,500 an hour per student for O/L and Rs. 2,000 for A/L. Everyone in a group has to be in the same grade.</p>
+      <p>I collect fees at the end of each month, cash or bank transfer. If the first lesson doesn't feel right, you don't have to come back, no hard feelings.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="how-h">
+    <h2 id="how-h">How booking works</h2>
+    <div>
+      <ol class="steps">
+        <li>Fill in the form below with a day and time that suits you.</li>
+        <li>I'll call or WhatsApp you within a day to confirm, or suggest another time if that one is taken.</li>
+        <li>Bring your textbook to the first lesson, and your last term test paper if you have it.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block booking" id="book" aria-labelledby="book-h">
+    <h2 id="book-h">Ask for a lesson</h2>
+    <div>
+      <noscript><p class="notice">The booking form needs JavaScript turned on to send.</p></noscript>
+
+      <form id="booking-form" action="/api/book" method="post" novalidate>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+          <p class="error" id="name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone or WhatsApp number</label>
+          <p class="hint" id="phone-hint">I'll reply on this number.</p>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required aria-describedby="phone-hint phone-error">
+          <p class="error" id="phone-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="optional">(optional)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="email-error">
+          <p class="error" id="email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="level">Level</label>
+          <select id="level" name="level" required aria-describedby="level-error">
+            <option value="">Choose one</option>
+            <option value="ol">O/L (grade 10 or 11)</option>
+            <option value="al">A/L (grade 12 or 13)</option>
+          </select>
+          <p class="error" id="level-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject" required aria-describedby="subject-error">
+            <option value="">Choose one</option>
+            <optgroup label="O/L">
+              <option value="maths">Maths</option>
+              <option value="science">Science</option>
+            </optgroup>
+            <optgroup label="A/L">
+              <option value="combined_maths">Combined Maths</option>
+              <option value="physics">Physics</option>
+              <option value="chemistry">Chemistry</option>
+            </optgroup>
+          </select>
+          <p class="error" id="subject-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="date">Preferred date</label>
+          <p class="hint" id="date-hint">From tomorrow, up to 8 weeks ahead. No Sundays.</p>
+          <input id="date" name="date" type="date" required aria-describedby="date-hint date-error">
+          <p class="error" id="date-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="slot">Preferred time</label>
+          <p class="hint" id="slot-hint">Morning times are Saturdays only.</p>
+          <select id="slot" name="slot" required aria-describedby="slot-hint slot-error">
+            <option value="">Choose one</option>
+            <option value="0900">9.00 am (Saturdays)</option>
+            <option value="1030">10.30 am (Saturdays)</option>
+            <option value="1600">4.00 pm</option>
+            <option value="1730">5.30 pm</option>
+            <option value="1900">7.00 pm</option>
+          </select>
+          <p class="error" id="slot-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="note">Anything I should know? <span class="optional">(optional)</span></label>
+          <p class="hint" id="note-hint">Your school, which topics are giving trouble, that sort of thing.</p>
+          <textarea id="note" name="note" rows="4" maxlength="500" aria-describedby="note-hint note-error"></textarea>
+          <p class="error" id="note-error" hidden></p>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="started" id="started" value="">
+
+        <button type="submit" id="submit">Send booking request</button>
+      </form>
+
+      <div class="done" id="done" tabindex="-1" hidden>
+        <h3>Got it, thank you.</h3>
+        <p id="done-text">Your request has been received.</p>
+        <p>Nothing is confirmed yet. I'll call or WhatsApp you within a day to sort out the details.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>This is a demo site. Dilani is a made-up tutor and nobody will contact you about a booking.</p>
+  <p><a href="https://github.com/hamdhanintikab/tutor-booking">Source code on GitHub</a></p>
+</footer>
+</body>
+</html>
